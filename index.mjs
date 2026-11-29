@@ -1,24 +1,54 @@
 import { readFileSync } from 'node:fs';
-import { scale, token, tokens } from '@hassan-kamel/poc-tokens';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Button } from '@hassan-kamel/poc-components';
+import { tokens } from '@hassan-kamel/poc-tokens';
 
-const installed = JSON.parse(
-  readFileSync(
-    new URL('./node_modules/@hassan-kamel/poc-tokens/package.json', import.meta.url),
-    'utf8',
-  ),
+const packages = [
+  '@hassan-kamel/poc-tokens',
+  '@hassan-kamel/poc-hooks',
+  '@hassan-kamel/poc-components',
+];
+
+const versions = Object.fromEntries(
+  packages.map((name) => [
+    name,
+    JSON.parse(
+      readFileSync(new URL(`./node_modules/${name}/package.json`, import.meta.url), 'utf8'),
+    ).version,
+  ]),
 );
 
-console.log('resolved version:', installed.version);
-console.log('registry:', installed.repository);
-console.log('accent:', token('colorAccent'));
-console.log('surface:', token('colorSurface'));
-console.log('ink:', token('colorInk'));
-console.log('radius:', token('radiusMd'));
-console.log('spacing scale:', scale(tokens.spaceUnit, 4).join(', '));
+console.log('resolved versions:', versions);
 
-if (token('colorAccent') !== '#C2410C' || installed.version !== '1.0.0') {
-  console.error('FAILED: unexpected token value or version');
+const html = renderToStaticMarkup(createElement(Button, { label: 'Redeem' }));
+console.log('rendered:', html);
+
+const failures = [];
+
+for (const [name, version] of Object.entries(versions)) {
+  if (version !== '1.1.0') {
+    failures.push(`${name} resolved ${version}`);
+  }
+}
+
+if (!html.includes(tokens.colorAccent)) {
+  failures.push('accent token missing from the render');
+}
+
+if (!html.includes('border-radius:12px')) {
+  failures.push('radius token missing from the render');
+}
+
+if (!html.includes('Redeem')) {
+  failures.push('label missing from the render');
+}
+
+if (failures.length > 0) {
+  for (const failure of failures) {
+    console.error('FAILED:', failure);
+  }
   process.exit(1);
 }
 
-console.log('OK: private package installed and imported from GitHub Packages');
+console.log('OK: three private packages installed, imported and rendered from GitHub Packages');

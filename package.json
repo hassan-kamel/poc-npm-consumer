@@ -1,13 +1,17 @@
 {
   "name": "poc-npm-consumer",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
-  "description": "POC: installs @hassan-kamel/poc-tokens from GitHub Packages",
+  "description": "POC: installs and renders the private design-system packages from GitHub Packages",
   "scripts": {
     "start": "node index.mjs"
   },
   "dependencies": {
-    "@hassan-kamel/poc-tokens": "^1.0.0"
+    "@hassan-kamel/poc-components": "^1.1.0",
+    "@hassan-kamel/poc-hooks": "^1.1.0",
+    "@hassan-kamel/poc-tokens": "^1.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

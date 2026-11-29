@@ -20,6 +20,14 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@hassan-kamel'
 
+      - name: Inspect the published packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          for name in poc-tokens poc-hooks poc-components; do
+            npm view "@hassan-kamel/$name" version dist-tags.latest
+          done
+
       - run: npm install
         env:
           NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
