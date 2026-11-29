@@ -1,12 +1,12 @@
 # poc-npm-consumer
 
-The consuming side of the GitHub Packages proof of concept: a private repository with no relation to
+The consuming side of the GitHub Packages proof of concept: a public repository with no relation to
 the publisher other than a token, installing and rendering the published design-system packages.
 
 ## What it proves
 
-1. A private repository resolves the `@hassan-kamel` scope from `https://npm.pkg.github.com` through a
-   classic personal access token stored as the `PACKAGES_TOKEN` secret.
+1. A repository resolves the `@hassan-kamel` scope from `https://npm.pkg.github.com` through a classic
+   personal access token stored as the `PACKAGES_TOKEN` secret.
 2. The dependency chain works outside the publishing workspace: `poc-components` pulls `poc-hooks`,
    which pulls `poc-tokens`, and the render uses values from the token package.
 3. The published artifacts are real: `node index.mjs` server-renders a `Button` and fails unless the
@@ -28,7 +28,8 @@ The workflow uses `NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || secrets.GITHUB
   is added under the package's **Manage Actions access** with a read role. That grant lives in the
   package settings page, not in this repository, and it has no API. The fallback is there so a later
   grant still works if the secret is removed.
-- Public packages need the token too; GitHub Packages does not serve anonymous npm installs.
+- Public packages need the token too; GitHub Packages does not serve anonymous npm installs. Public
+  visibility only removes the access-grant problem, not the authentication.
 
 ## Run
 
