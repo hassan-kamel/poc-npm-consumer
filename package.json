@@ -1,0 +1,13 @@
+{
+  "name": "poc-npm-consumer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "POC: installs @hassan-kamel/poc-tokens from GitHub Packages",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@hassan-kamel/poc-tokens": "^1.0.0"
+  }
+}
